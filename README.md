@@ -12,6 +12,10 @@ All progress goes through Dragon Block Galactic's own **Growth** system, so trai
 - **Gym blocks**: connecting pull-up bars (floor or wall), connecting dumbbell racks, connecting training mats and a meditation cushion. Four dumbbell weights (10–250 kg).
 - **Multiplayer**: server-authoritative, one Mind Void arena per player, one player per bar segment.
 
+## Download
+
+Ready-to-use jars are in the [`builds`](builds/) folder, newest version at the top of its list.
+
 ## Building
 
 1. Install JDK 17.
