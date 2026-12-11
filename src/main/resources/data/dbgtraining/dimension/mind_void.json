@@ -1,0 +1,16 @@
+{
+  "type": "dbgtraining:mind_void",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "dbgtraining:mind_void",
+      "features": false,
+      "lakes": false,
+      "layers": [
+        { "block": "minecraft:barrier", "height": 1 },
+        { "block": "minecraft:black_concrete", "height": 1 }
+      ],
+      "structure_overrides": []
+    }
+  }
+}

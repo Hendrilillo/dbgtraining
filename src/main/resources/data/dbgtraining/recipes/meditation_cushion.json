@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "G",
+  "O"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:gold_nugget"
+  },
+  "O": {
+   "item": "minecraft:orange_wool"
+  }
+ },
+ "result": {
+  "item": "dbgtraining:meditation_cushion"
+ }
+}

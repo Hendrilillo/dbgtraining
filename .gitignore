@@ -1,0 +1,25 @@
+# Gradle / ForgeGradle
+.gradle/
+build/
+run/
+out/
+logs/
+*.log
+
+# Dragon Block Galactic is not redistributed: put your own copy in libs/ (see libs/README.txt)
+libs/*.jar
+
+# IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+bin/
+
+# OS
+.DS_Store
+Thumbs.db

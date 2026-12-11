@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="Hendrilillo"
+description='''Training minigames (push-ups, dumbbells, plank, pull-ups, ki self-conditioning) and a body physique system for Dragon Block Galactic. Gravity and weights come from Dragon Block Galactic itself.'''
+
+[[dependencies.${mod_id}]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47.4.10,48)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.20.2)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="dbgalactic"
+    mandatory=true
+    versionRange="[0.2.0-alpha.1,)"
+    ordering="AFTER"
+    side="BOTH"

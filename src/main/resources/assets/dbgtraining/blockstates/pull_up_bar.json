@@ -1,0 +1,99 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "axis": "x"
+   },
+   "apply": {
+    "model": "dbgtraining:block/pull_up_bar"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "neg": "wall"
+   },
+   "apply": {
+    "model": "dbgtraining:block/pull_up_bar_wall"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "neg": "free"
+   },
+   "apply": {
+    "model": "dbgtraining:block/pull_up_bar_cap"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "pos": "wall"
+   },
+   "apply": {
+    "model": "dbgtraining:block/pull_up_bar_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "pos": "free"
+   },
+   "apply": {
+    "model": "dbgtraining:block/pull_up_bar_cap",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "axis": "z"
+   },
+   "apply": {
+    "model": "dbgtraining:block/pull_up_bar",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "neg": "wall"
+   },
+   "apply": {
+    "model": "dbgtraining:block/pull_up_bar_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "neg": "free"
+   },
+   "apply": {
+    "model": "dbgtraining:block/pull_up_bar_cap",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "pos": "wall"
+   },
+   "apply": {
+    "model": "dbgtraining:block/pull_up_bar_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "pos": "free"
+   },
+   "apply": {
+    "model": "dbgtraining:block/pull_up_bar_cap",
+    "y": 270
+   }
+  }
+ ]
+}

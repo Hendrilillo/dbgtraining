@@ -1,0 +1,41 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "chrome": "dbgtraining:item/dumbbell_handle",
+  "particle": "dbgtraining:item/dumbbell_handle"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    4.25,
+    7.25
+   ],
+   "to": [
+    16,
+    5.75,
+    8.75
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chrome"
+    },
+    "south": {
+     "texture": "#chrome"
+    },
+    "east": {
+     "texture": "#chrome"
+    },
+    "west": {
+     "texture": "#chrome"
+    },
+    "up": {
+     "texture": "#chrome"
+    },
+    "down": {
+     "texture": "#chrome"
+    }
+   }
+  }
+ ]
+}

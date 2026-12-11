@@ -1,0 +1,4 @@
+{ "type": "minecraft:crafting_shaped", "category": "equipment",
+  "pattern": ["O O", "IDI", "O O"],
+  "key": { "O": { "item": "minecraft:obsidian" }, "I": { "item": "minecraft:iron_block" }, "D": { "item": "dbgtraining:medium_dumbbell" } },
+  "result": { "item": "dbgtraining:heavy_dumbbell" } }

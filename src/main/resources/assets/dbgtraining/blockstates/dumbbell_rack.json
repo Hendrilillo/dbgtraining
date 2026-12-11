@@ -1,0 +1,819 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "dbgtraining:block/dumbbell_rack_core"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "left": "false"
+   },
+   "apply": {
+    "model": "dbgtraining:block/dumbbell_rack_end_left"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "left": "true"
+   },
+   "apply": {
+    "model": "dbgtraining:block/dumbbell_rack_bridge_left"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "right": "false"
+   },
+   "apply": {
+    "model": "dbgtraining:block/dumbbell_rack_end_right"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "right": "true"
+   },
+   "apply": {
+    "model": "dbgtraining:block/dumbbell_rack_bridge_right"
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "dbgtraining:block/dumbbell_rack_core",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "left": "false"
+   },
+   "apply": {
+    "model": "dbgtraining:block/dumbbell_rack_end_left",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "left": "true"
+   },
+   "apply": {
+    "model": "dbgtraining:block/dumbbell_rack_bridge_left",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "right": "false"
+   },
+   "apply": {
+    "model": "dbgtraining:block/dumbbell_rack_end_right",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "right": "true"
+   },
+   "apply": {
+    "model": "dbgtraining:block/dumbbell_rack_bridge_right",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "dbgtraining:block/dumbbell_rack_core",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "left": "false"
+   },
+   "apply": {
+    "model": "dbgtraining:block/dumbbell_rack_end_left",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "left": "true"
+   },
+   "apply": {
+    "model": "dbgtraining:block/dumbbell_rack_bridge_left",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "right": "false"
+   },
+   "apply": {
+    "model": "dbgtraining:block/dumbbell_rack_end_right",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "right": "true"
+   },
+   "apply": {
+    "model": "dbgtraining:block/dumbbell_rack_bridge_right",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "dbgtraining:block/dumbbell_rack_core",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "left": "false"
+   },
+   "apply": {
+    "model": "dbgtraining:block/dumbbell_rack_end_left",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "left": "true"
+   },
+   "apply": {
+    "model": "dbgtraining:block/dumbbell_rack_bridge_left",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "right": "false"
+   },
+   "apply": {
+    "model": "dbgtraining:block/dumbbell_rack_end_right",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "right": "true"
+   },
+   "apply": {
+    "model": "dbgtraining:block/dumbbell_rack_bridge_right",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "slot0": "light"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot0_light"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "slot0": "medium"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot0_medium"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "slot0": "heavy"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot0_heavy"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "slot0": "legendary"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot0_legendary"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "slot1": "light"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot1_light"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "slot1": "medium"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot1_medium"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "slot1": "heavy"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot1_heavy"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "slot1": "legendary"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot1_legendary"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "slot2": "light"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot2_light"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "slot2": "medium"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot2_medium"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "slot2": "heavy"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot2_heavy"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "slot2": "legendary"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot2_legendary"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "slot3": "light"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot3_light"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "slot3": "medium"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot3_medium"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "slot3": "heavy"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot3_heavy"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "slot3": "legendary"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot3_legendary"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "slot0": "light"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot0_light",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "slot0": "medium"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot0_medium",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "slot0": "heavy"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot0_heavy",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "slot0": "legendary"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot0_legendary",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "slot1": "light"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot1_light",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "slot1": "medium"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot1_medium",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "slot1": "heavy"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot1_heavy",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "slot1": "legendary"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot1_legendary",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "slot2": "light"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot2_light",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "slot2": "medium"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot2_medium",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "slot2": "heavy"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot2_heavy",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "slot2": "legendary"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot2_legendary",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "slot3": "light"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot3_light",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "slot3": "medium"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot3_medium",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "slot3": "heavy"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot3_heavy",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "slot3": "legendary"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot3_legendary",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "slot0": "light"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot0_light",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "slot0": "medium"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot0_medium",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "slot0": "heavy"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot0_heavy",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "slot0": "legendary"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot0_legendary",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "slot1": "light"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot1_light",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "slot1": "medium"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot1_medium",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "slot1": "heavy"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot1_heavy",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "slot1": "legendary"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot1_legendary",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "slot2": "light"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot2_light",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "slot2": "medium"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot2_medium",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "slot2": "heavy"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot2_heavy",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "slot2": "legendary"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot2_legendary",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "slot3": "light"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot3_light",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "slot3": "medium"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot3_medium",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "slot3": "heavy"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot3_heavy",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "slot3": "legendary"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot3_legendary",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "slot0": "light"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot0_light",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "slot0": "medium"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot0_medium",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "slot0": "heavy"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot0_heavy",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "slot0": "legendary"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot0_legendary",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "slot1": "light"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot1_light",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "slot1": "medium"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot1_medium",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "slot1": "heavy"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot1_heavy",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "slot1": "legendary"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot1_legendary",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "slot2": "light"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot2_light",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "slot2": "medium"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot2_medium",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "slot2": "heavy"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot2_heavy",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "slot2": "legendary"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot2_legendary",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "slot3": "light"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot3_light",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "slot3": "medium"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot3_medium",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "slot3": "heavy"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot3_heavy",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "slot3": "legendary"
+   },
+   "apply": {
+    "model": "dbgtraining:block/rack_slot3_legendary",
+    "y": 270
+   }
+  }
+ ]
+}

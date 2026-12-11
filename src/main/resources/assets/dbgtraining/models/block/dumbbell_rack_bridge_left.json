@@ -1,0 +1,115 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "metal": "dbgalactic:block/fabricator_metal",
+  "dark": "dbgalactic:block/fabricator_metal_dark",
+  "gold": "dbgalactic:block/fabricator_gold",
+  "particle": "dbgalactic:block/fabricator_metal"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    4,
+    2
+   ],
+   "to": [
+    3,
+    5,
+    8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#dark"
+    },
+    "south": {
+     "texture": "#dark"
+    },
+    "up": {
+     "texture": "#dark"
+    },
+    "down": {
+     "texture": "#dark"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    9,
+    8
+   ],
+   "to": [
+    3,
+    10,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#dark"
+    },
+    "south": {
+     "texture": "#dark"
+    },
+    "up": {
+     "texture": "#dark"
+    },
+    "down": {
+     "texture": "#dark"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    5,
+    2
+   ],
+   "to": [
+    3,
+    6,
+    2.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#gold"
+    },
+    "south": {
+     "texture": "#gold"
+    },
+    "up": {
+     "texture": "#gold"
+    },
+    "down": {
+     "texture": "#gold"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    10,
+    8
+   ],
+   "to": [
+    3,
+    11,
+    8.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#gold"
+    },
+    "south": {
+     "texture": "#gold"
+    },
+    "up": {
+     "texture": "#gold"
+    },
+    "down": {
+     "texture": "#gold"
+    }
+   }
+  }
+ ]
+}
