@@ -27,7 +27,6 @@ public final class ModItems {
 
     public static void register(IEventBus modBus) {
         ITEMS.register(modBus);
-        modBus.addListener(ModItems::onCreativeTab);
     }
 
     private static void onCreativeTab(BuildCreativeModeTabContentsEvent event) {

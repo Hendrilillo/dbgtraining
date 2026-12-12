@@ -28,6 +28,7 @@ public final class DbgTraining {
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, TrainingConfig.SPEC);
         com.hendrilillo.dbgtraining.block.ModBlocks.register(modBus);
         ModItems.register(modBus);
+        AddonsTab.register(modBus);
         modBus.addListener(this::commonSetup);
     }
 

@@ -126,5 +126,6 @@
  "block.dbgtraining.meditation_cushion": "Cojín de meditación",
  "refuse.dbgtraining.bar_space": "Necesitas dos bloques libres debajo de la barra para colgarte",
  "refuse.dbgtraining.bar_taken": "Alguien ya está usando esta parte de la barra",
- "item.dbgtraining.dumbbell.carried": "Cuenta como peso llevado mientras esté en tu inventario"
+ "item.dbgtraining.dumbbell.carried": "Cuenta como peso llevado mientras esté en tu inventario",
+ "itemGroup.dbgtraining.dbg_addons": "DBG Addons"
 }

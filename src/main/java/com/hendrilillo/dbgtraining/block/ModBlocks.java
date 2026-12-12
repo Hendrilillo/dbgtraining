@@ -60,7 +60,6 @@ public final class ModBlocks {
     public static void register(IEventBus modBus) {
         BLOCKS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
-        modBus.addListener(ModBlocks::onCreativeTab);
     }
 
     private static void onCreativeTab(BuildCreativeModeTabContentsEvent event) {
