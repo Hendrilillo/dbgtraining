@@ -4,5 +4,6 @@ Ready-to-use jars of DBG Training. Put the jar in your `mods` folder next to Dra
 
 | Version | File | Notes |
 | --- | --- | --- |
+| 0.5.10 | [dbgtraining-0.5.10.jar](dbgtraining-0.5.10.jar) | Spanish also for Latin American Spanish game languages (es_mx, es_ar, es_cl, es_ec, es_uy, es_ve) |
 | 0.5.9 | [dbgtraining-0.5.9.jar](dbgtraining-0.5.9.jar) | All items in one "DBG Addons" creative tab (shared with DBG Server Essentials) |
 | 0.5.8 | [dbgtraining-0.5.8.jar](dbgtraining-0.5.8.jar) | First public release |
