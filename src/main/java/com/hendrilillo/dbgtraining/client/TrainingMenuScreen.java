@@ -87,19 +87,13 @@ public class TrainingMenuScreen extends ScaledScreen {
 
     @Override
     protected void drawScaled(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        renderBackground(g);
         GalacticUi.frame(g, x0, y0, W, H);
 
         // Header
-        g.blit(GalacticUi.CREST, x0 + 18, y0 + 15, 16, 16, 0f, 0f, 32, 32, 32, 32);
-        g.drawString(font, Component.translatable("menu.dbgtraining.brand"), x0 + 40, y0 + 12, GalacticUi.FAINT, false);
-        g.pose().pushPose();
-        g.pose().translate(x0 + 40, y0 + 23, 0);
-        g.pose().scale(1.4f, 1.4f, 1f);
-        g.drawString(font, title, 0, 0, GalacticUi.GOLD_HI, false);
-        g.pose().popPose();
         BodyState body = BodyState.values()[Math.max(0, Math.min(BodyState.values().length - 1, status.bodyState()))];
         Component bodyChip = Component.translatable("menu.dbgtraining.body", Component.translatable(body.translationKey()));
+        int chipW = GalacticUi.chipWidth(font, bodyChip) + 8;
+        GalacticUi.header(g, font, title, Component.translatable("menu.dbgtraining.brand"), x0 + 12, y0 + 8, x0 + W - 16 - chipW);
         GalacticUi.chip(g, font, bodyChip, x0 + W - 16 - GalacticUi.chipWidth(font, bodyChip), y0 + 19, GalacticUi.TEAL);
         GalacticUi.hairline(g, x0 + 16, y0 + 42, W - 32);
 
@@ -125,9 +119,9 @@ public class TrainingMenuScreen extends ScaledScreen {
         // Fatigue
         int fy = ry + 68;
         GalacticUi.panel(g, rx, fy, COL_W, 26);
-        g.drawString(font, Component.translatable("menu.dbgtraining.fatigue"), tx, fy + 9, GalacticUi.MUTED, false);
+        g.drawString(font, Component.translatable("menu.dbgtraining.fatigue"), tx, fy + 9, GalacticUi.MUTED, true);
         String pct = Math.round(status.fatigue()) + "%";
-        g.drawString(font, pct, rx + COL_W - 8 - font.width(pct), fy + 9, fatigueColor(status.fatigue()), false);
+        g.drawString(font, pct, rx + COL_W - 8 - font.width(pct), fy + 9, fatigueColor(status.fatigue()), true);
         GalacticUi.bar(g, tx + 52, fy + 9, iw - 52 - font.width("100%") - 6, 8, status.fatigue() / 100f, fatigueColor(status.fatigue()));
 
         // Physique
@@ -140,18 +134,19 @@ public class TrainingMenuScreen extends ScaledScreen {
         statRow(g, tx, py + 51, "physique.dbgtraining.conditioning", status.conditioning(), GalacticUi.CONDITIONING);
 
         // Footer
-        g.drawString(font, Component.translatable("menu.dbgtraining.close"), x0 + 16, y0 + H - 15, GalacticUi.FAINT, false);
+        GalacticUi.rule(g, x0 + 12, y0 + H - 20, x0 + W - 8);
+        g.drawString(font, Component.translatable("menu.dbgtraining.close"), x0 + 16, y0 + H - 13, GalacticUi.MUTED, true);
         Component src = Component.translatable("menu.dbgtraining.source");
-        g.drawString(font, src, x0 + W - 16 - font.width(src), y0 + H - 15, GalacticUi.FAINT, false);
+        g.drawString(font, src, x0 + W - 16 - font.width(src), y0 + H - 13, GalacticUi.FAINT, true);
 
         renderWidgets(g, mouseX, mouseY, partialTick);
     }
 
     private void statRow(GuiGraphics g, int x, int y, String key, float value, int color) {
         int w = COL_W - 16;
-        g.drawString(font, Component.translatable(key), x, y, GalacticUi.MUTED, false);
+        g.drawString(font, Component.translatable(key), x, y, GalacticUi.MUTED, true);
         String num = String.valueOf(Math.round(value));
-        g.drawString(font, num, x + w - font.width(num), y, GalacticUi.TEXT, false);
+        g.drawString(font, num, x + w - font.width(num), y, GalacticUi.TEXT, true);
         GalacticUi.bar(g, x + 66, y + 1, w - 66 - 24, 7, (float) (value / PhysiqueStat.MAX), color);
     }
 
@@ -166,7 +161,7 @@ public class TrainingMenuScreen extends ScaledScreen {
     }
 
     static int fatigueColor(float fatigue) {
-        return fatigue >= 90 ? GalacticUi.BAD : fatigue >= 60 ? 0xFFE8A84A : GalacticUi.GOOD;
+        return fatigue >= 90 ? GalacticUi.BAD : fatigue >= 60 ? GalacticUi.WARM : GalacticUi.GOOD;
     }
 
     private static String rate(float perMinute) {
@@ -199,31 +194,31 @@ public class TrainingMenuScreen extends ScaledScreen {
             int x = getX();
             int y = getY();
             boolean hover = active && isHoveredOrFocused();
-            GalacticUi.card(g, x, y, width, height);
-            if (!active) {
-                g.fill(x + 2, y + 2, x + width - 2, y + height - 2, 0x90000000);
-            }
             if (hover) {
-                g.renderOutline(x, y, width, height, GalacticUi.TEAL);
-                g.fill(x + 2, y + 2, x + width - 2, y + height - 2, 0x1830C8C0);
+                GalacticUi.band(g, x, y, x + width, y + height, false);
+                g.fill(x, y, x + 1, y + height, GalacticUi.alpha(GalacticUi.GOLD, 150));
+            } else {
+                g.fill(x, y + height - 1, x + width, y + height, GalacticUi.alpha(GalacticUi.GOLD, active ? 45 : 20));
             }
             int stat = statColor(exercise.stat);
-            g.fill(x + 4, y + 4, x + 7, y + height - 4, GalacticUi.alpha(stat, active ? 255 : 90));
-            g.drawString(font, getMessage(), x + 12, y + 6, active ? (hover ? GalacticUi.GOLD_HI : GalacticUi.TEXT) : GalacticUi.FAINT, false);
+            GalacticUi.medal(g, x + 10, y + height / 2, active ? stat : GalacticUi.mix(stat, 0xFF000000, 0.6f));
+            if (active) {
+                GalacticUi.link(g, font, getMessage(), x + 23, y + 5, GalacticUi.TEXT, hover);
+            } else {
+                g.drawString(font, getMessage(), x + 23, y + 5, GalacticUi.FAINT, true);
+            }
             Component sub = reason != null ? reason
                     : Component.translatable("physique.dbgtraining." + exercise.stat.name().toLowerCase(Locale.ROOT))
                         .append(" · ").append(Component.translatable("minigame.dbgtraining."
                                 + exercise.minigame.name().toLowerCase(Locale.ROOT)));
             int subColor = reason != null ? GalacticUi.alpha(GalacticUi.BAD, 220) : GalacticUi.MUTED;
             g.pose().pushPose();
-            g.pose().translate(x + 12, y + 17, 0);
+            g.pose().translate(x + 23, y + 17, 0);
             g.pose().scale(0.75f, 0.75f, 1f);
-            String text = font.plainSubstrByWidth(sub.getString(), (int) ((width - 18) / 0.75f));
-            g.drawString(font, text, 0, 0, subColor, false);
+            String text = font.plainSubstrByWidth(sub.getString(), (int) ((width - 27) / 0.75f));
+            g.drawString(font, text, 0, 0, subColor, true);
             g.pose().popPose();
-            if (active) {
-                g.drawString(font, "›", x + width - 10, y + 10, hover ? GalacticUi.GOLD_HI : GalacticUi.GOLD_DEEP, false);
-            }
+
         }
     }
 
@@ -241,18 +236,20 @@ public class TrainingMenuScreen extends ScaledScreen {
             int x = getX();
             int y = getY();
             boolean hover = isHoveredOrFocused();
-            int purple = 0xFFB48CF0;
-            GalacticUi.card(g, x, y, width, height);
-            g.fill(x + 2, y + 2, x + width - 2, y + height - 2, hover ? 0x40553C80 : 0x28402C60);
-            g.renderOutline(x, y, width, height, hover ? purple : GalacticUi.alpha(purple, 120));
-            g.fill(x + 4, y + 4, x + 7, y + height - 4, purple);
-            g.drawString(font, getMessage(), x + 12, y + 7, hover ? GalacticUi.GOLD_HI : GalacticUi.TEXT, false);
+            int purple = GalacticUi.CONDITIONING;
+            if (hover) {
+                GalacticUi.band(g, x, y, x + width, y + height, false);
+                g.fill(x, y, x + 1, y + height, GalacticUi.alpha(GalacticUi.GOLD, 150));
+            } else {
+                g.fill(x, y + height - 1, x + width, y + height, GalacticUi.alpha(GalacticUi.GOLD, 45));
+            }
+            GalacticUi.medal(g, x + 11, y + height / 2, purple);
+            GalacticUi.link(g, font, getMessage(), x + 25, y + 7, GalacticUi.TEXT, hover);
             g.pose().pushPose();
-            g.pose().translate(x + 12, y + 20, 0);
+            g.pose().translate(x + 25, y + 20, 0);
             g.pose().scale(0.75f, 0.75f, 1f);
-            g.drawString(font, Component.translatable("mental.dbgtraining.sub"), 0, 0, GalacticUi.MUTED, false);
+            g.drawString(font, Component.translatable("mental.dbgtraining.sub"), 0, 0, GalacticUi.MUTED, true);
             g.pose().popPose();
-            g.drawString(font, "›", x + width - 10, y + 13, hover ? GalacticUi.GOLD_HI : purple, false);
         }
     }
 }

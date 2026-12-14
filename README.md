@@ -1,6 +1,6 @@
 # DBG Training
 
-A standalone addon for **[Dragon Block Galactic](https://www.curseforge.com/minecraft/mc-mods/dragon-block-galactic) 0.2.0** on Minecraft 1.20.1 (Forge 47.4+): training minigames, a body physique system, mental training against Dragon Block Galactic NPCs, and gym blocks.
+A standalone addon for **[Dragon Block Galactic](https://www.curseforge.com/minecraft/mc-mods/dragon-block-galactic) 0.3.0-alpha.1 or newer** on Minecraft 1.20.1 (Forge 47.4+): training minigames, a body physique system, mental training against Dragon Block Galactic NPCs, and gym blocks.
 
 All progress goes through Dragon Block Galactic's own **Growth** system, so training raises Base Power the same way charging ki does. The addon only touches the base mod through its public API (growth, stamina, ki, the Build/Muscle sliders); its two small mixins add the exercise poses to the base mod's animations and let carried dumbbells count as weight.
 
@@ -19,7 +19,7 @@ Ready-to-use jars are in the [`builds`](builds/) folder, newest version at the t
 ## Building
 
 1. Install JDK 17.
-2. Dragon Block Galactic is not on a public Maven and is not included here. Put your own copy of the mod jar in `libs/` as `libs/dbgalactic-0.2.0.jar` (see `libs/README.txt`).
+2. Dragon Block Galactic is not on a public Maven and is not included here. Put your own copy of the mod jar in `libs/` as `libs/dbgalactic-0.3.0.jar` (see `libs/README.txt`).
 3. Run `./gradlew build`. The addon jar is written to `build/libs/`.
 
 ## License

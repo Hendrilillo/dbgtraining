@@ -393,14 +393,15 @@ public class TrainingMinigameScreen extends ScaledScreen {
         renderWidgets(g, mouseX, mouseY, partialTick);
     }
 
-    /** Session header in the base mod's gold frame: name, reps/perfect/combo chips, growth, stamina and fatigue. */
+    /** Session header on the character sheet's smoke card: name, reps/perfect/combo chips, growth, stamina and fatigue. */
     private void drawHeader(GuiGraphics g, int cx) {
         int w = 300;
         int h = 72;
         int x = cx - w / 2;
         int y = 6;
-        GalacticUi.frame(g, x, y, w, h);
-        GalacticUi.outlined(g, font, Component.translatable(exercise.translationKey()), cx, y + 9, GalacticUi.GOLD_HI, 1.25f);
+        GalacticUi.smoke(g, x, y, w, h, 20, 190);
+        GalacticUi.outlined(g, font, Component.translatable(exercise.translationKey()), cx, y + 6, GalacticUi.GOLD, 1.5f);
+        GalacticUi.rule(g, x + 8, y + 20, x + w);
 
         Component reps = Component.translatable("hud.dbgtraining.c.reps", state.reps());
         Component perf = Component.translatable("hud.dbgtraining.c.perfect", state.perfects());
@@ -408,22 +409,22 @@ public class TrainingMinigameScreen extends ScaledScreen {
         int total = GalacticUi.chipWidth(font, reps) + GalacticUi.chipWidth(font, perf) + GalacticUi.chipWidth(font, combo) + 8;
         int chipX = cx - total / 2;
         chipX += GalacticUi.chip(g, font, reps, chipX, y + 24, GalacticUi.TEXT) + 4;
-        chipX += GalacticUi.chip(g, font, perf, chipX, y + 24, 0xFFFFD84A) + 4;
+        chipX += GalacticUi.chip(g, font, perf, chipX, y + 24, GalacticUi.GOLD_HI) + 4;
         GalacticUi.chip(g, font, combo, chipX, y + 24, state.combo() >= 5 ? GalacticUi.GOLD_HI : GalacticUi.MUTED);
 
-        g.drawCenteredString(font, Component.translatable("hud.dbgtraining.growth", TrainingRewards.formatGrowth(state.growth())),
-                cx, y + 40, GalacticUi.GOOD);
+        GalacticUi.outlined(g, font, Component.translatable("hud.dbgtraining.growth", TrainingRewards.formatGrowth(state.growth())),
+                cx, y + 40, GalacticUi.GOOD, 1f);
 
         int barY = y + 54;
         int half = (w - 32) / 2;
         Component sta = Component.translatable("hud.dbgtraining.stamina");
         Component fat = Component.translatable("menu.dbgtraining.fatigue");
         int lx = x + 14;
-        g.drawString(font, sta, lx, barY, GalacticUi.MUTED, false);
-        GalacticUi.bar(g, lx + font.width(sta) + 5, barY, half - font.width(sta) - 9, 8, state.staminaFraction(), 0xFF5FB8D8);
+        g.drawString(font, sta, lx, barY, GalacticUi.TEXT, true);
+        GalacticUi.gauge(g, GalacticUi.GAUGE_STAMINA, lx + font.width(sta) + 5, barY + 1, half - font.width(sta) - 9, 6, state.staminaFraction());
         int rx = cx + 4;
-        g.drawString(font, fat, rx, barY, GalacticUi.MUTED, false);
-        GalacticUi.bar(g, rx + font.width(fat) + 5, barY, half - font.width(fat) - 9, 8, state.fatigue() / 100f,
+        g.drawString(font, fat, rx, barY, GalacticUi.TEXT, true);
+        GalacticUi.bar(g, rx + font.width(fat) + 5, barY + 1, half - font.width(fat) - 9, 6, state.fatigue() / 100f,
                 TrainingMenuScreen.fatigueColor(state.fatigue()));
     }
 
@@ -439,7 +440,7 @@ public class TrainingMinigameScreen extends ScaledScreen {
         GalacticUi.inset(g, x0, y, w, 12);
         float half = 0.11f * zone;
         fillFrac(g, x0, y, w, 0.5f - half, 0.5f + half, 0xC03E8E5A);
-        fillFrac(g, x0, y, w, 0.5f - half * 0.35f, 0.5f + half * 0.35f, GalacticUi.GOLD);
+        fillFrac(g, x0, y + 1, w, 0.5f - half * 0.35f, 0.5f + half * 0.35f, GalacticUi.GOLD, 10);
         marker(g, x0 + Math.round(markerPos() * w), y, repReady());
     }
 

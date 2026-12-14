@@ -121,7 +121,7 @@ public class MentalSelectScreen extends ScaledScreen {
         return switch (i) {
             case 0 -> GalacticUi.GOOD;
             case 1 -> GalacticUi.TEAL;
-            case 2 -> 0xFFE8A84A;
+            case 2 -> GalacticUi.WARM;
             case 3 -> GalacticUi.BAD;
             default -> 0xFFB48CF0;
         };
@@ -143,23 +143,17 @@ public class MentalSelectScreen extends ScaledScreen {
 
     @Override
     protected void drawScaled(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        renderBackground(g);
         GalacticUi.frame(g, x0, y0, W, H);
-        g.blit(GalacticUi.CREST, x0 + 18, y0 + 15, 16, 16, 0f, 0f, 32, 32, 32, 32);
-        g.drawString(font, Component.translatable("menu.dbgtraining.brand"), x0 + 40, y0 + 12, GalacticUi.FAINT, false);
-        g.pose().pushPose();
-        g.pose().translate(x0 + 40, y0 + 23, 0);
-        g.pose().scale(1.4f, 1.4f, 1f);
-        g.drawString(font, title, 0, 0, GalacticUi.GOLD_HI, false);
-        g.pose().popPose();
         Component yours = Component.translatable("mental.dbgtraining.your_bp", bp(roster.playerPower()));
+        int chipW = GalacticUi.chipWidth(font, yours) + 8;
+        GalacticUi.header(g, font, title, Component.translatable("menu.dbgtraining.brand"), x0 + 12, y0 + 8, x0 + W - 16 - chipW);
         GalacticUi.chip(g, font, yours, x0 + W - 16 - GalacticUi.chipWidth(font, yours), y0 + 19, GalacticUi.TEAL);
         GalacticUi.hairline(g, x0 + 16, y0 + 42, W - 32);
 
         String pageText = (page + 1) + " / " + pages();
         g.drawCenteredString(font, pageText, x0 + 16 + LIST_W / 2, y0 + 50 + ROWS * ROW_H + 5, GalacticUi.MUTED);
         if (roster.entries().isEmpty()) {
-            g.drawString(font, Component.translatable("mental.dbgtraining.none"), x0 + 20, y0 + 56, GalacticUi.MUTED, false);
+            g.drawString(font, Component.translatable("mental.dbgtraining.none"), x0 + 20, y0 + 56, GalacticUi.MUTED, true);
         }
 
         int rx = x0 + 16 + LIST_W + 10;
@@ -171,7 +165,7 @@ public class MentalSelectScreen extends ScaledScreen {
             GalacticUi.outlined(g, font, name, rx + rw / 2, y0 + 58, GalacticUi.GOLD_HI, 1.1f);
             g.drawCenteredString(font, Component.translatable("mental.dbgtraining.canon", bp(e.canonPower()), fmt(ratio(e))),
                     rx + rw / 2, y0 + 72, GalacticUi.MUTED);
-            g.drawString(font, Component.translatable("mental.dbgtraining.difficulty"), rx + 8, y0 + 82, GalacticUi.FAINT, false);
+            g.drawString(font, Component.translatable("mental.dbgtraining.difficulty"), rx + 8, y0 + 82, GalacticUi.FAINT, true);
 
             double power = difficulty == 4 ? ratio(e) : POWER[difficulty];
             double reward = difficulty == 4 ? Math.max(0.3, Math.min(3.0, ratio(e))) : REWARD[difficulty];
@@ -187,7 +181,7 @@ public class MentalSelectScreen extends ScaledScreen {
             g.pose().translate(rx + 8, iy + 26, 0);
             g.pose().scale(0.75f, 0.75f, 1f);
             for (int i = 0; i < Math.min(3, lines.size()); i++) {
-                g.drawString(font, lines.get(i), 0, i * 10, GalacticUi.MUTED, false);
+                g.drawString(font, lines.get(i), 0, i * 10, GalacticUi.MUTED, true);
             }
             g.pose().popPose();
         }
@@ -197,7 +191,7 @@ public class MentalSelectScreen extends ScaledScreen {
                 g.drawCenteredString(font, why, rx + rw / 2, y0 + H - 62, GalacticUi.BAD);
             }
         }
-        g.drawString(font, Component.translatable("menu.dbgtraining.close"), x0 + 16, y0 + H - 15, GalacticUi.FAINT, false);
+        g.drawString(font, Component.translatable("menu.dbgtraining.close"), x0 + 16, y0 + H - 13, GalacticUi.MUTED, true);
         renderWidgets(g, mouseX, mouseY, partialTick);
     }
 
@@ -232,24 +226,25 @@ public class MentalSelectScreen extends ScaledScreen {
             var font = Minecraft.getInstance().font;
             boolean sel = isSelected.getAsBoolean();
             boolean hover = isHoveredOrFocused();
-            GalacticUi.card(g, getX(), getY(), width, height);
-            if (sel) {
-                g.renderOutline(getX(), getY(), width, height, GalacticUi.TEAL);
-                g.fill(getX() + 2, getY() + 2, getX() + width - 2, getY() + height - 2, 0x2830C8C0);
-            } else if (hover) {
-                g.renderOutline(getX(), getY(), width, height, GalacticUi.alpha(GalacticUi.TEAL, 140));
+            int x = getX();
+            int y = getY();
+            if (sel || hover) {
+                GalacticUi.band(g, x, y, x + width, y + height, sel);
+                g.fill(x, y, x + 1, y + height, sel ? GalacticUi.GOLD : GalacticUi.alpha(GalacticUi.GOLD, 150));
+            } else {
+                g.fill(x, y + height - 1, x + width, y + height, GalacticUi.alpha(GalacticUi.GOLD, 45));
             }
             double r = ratio(roster.entries().get(index));
-            int c = r < 0.8 ? GalacticUi.GOOD : r <= 1.25 ? GalacticUi.TEAL : r <= 3 ? 0xFFE8A84A : GalacticUi.BAD;
-            g.fill(getX() + 4, getY() + 4, getX() + 7, getY() + height - 4, c);
+            int c = r < 0.8 ? GalacticUi.GOOD : r <= 1.25 ? GalacticUi.TEAL : r <= 3 ? GalacticUi.WARM : GalacticUi.BAD;
+            GalacticUi.medal(g, x + 10, y + height / 2, c);
             String name = font.plainSubstrByWidth(getMessage().getString(), width - 70);
-            g.drawString(font, name, getX() + 12, getY() + 6, sel || hover ? GalacticUi.GOLD_HI : GalacticUi.TEXT, false);
+            GalacticUi.link(g, font, Component.literal(name), x + 22, y + (height - 8) / 2, sel ? GalacticUi.GOLD_HI : GalacticUi.TEXT, sel || hover);
             String chip = "x" + fmt(r);
-            g.drawString(font, chip, getX() + width - 8 - font.width(chip), getY() + 6, c, false);
+            g.drawString(font, chip, x + width - 6 - font.width(chip), y + (height - 8) / 2, c, true);
         }
     }
 
-    /** A flat base-mod style button: outlined in its colour, filled when selected. */
+    /** A button drawn like an entry of the base mod's character sheet menu. */
     private static final class FlatButton extends Button {
         private final BooleanSupplier isSelected;
         private final int color;
@@ -262,14 +257,8 @@ public class MentalSelectScreen extends ScaledScreen {
 
         @Override
         protected void renderWidget(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-            var font = Minecraft.getInstance().font;
-            boolean sel = isSelected.getAsBoolean();
-            boolean hover = active && isHoveredOrFocused();
-            int fill = !active ? 0xC0181418 : sel ? GalacticUi.alpha(color, 90) : hover ? 0xE0241C2C : 0xD0140F18;
-            g.fill(getX(), getY(), getX() + width, getY() + height, fill);
-            g.renderOutline(getX(), getY(), width, height, active ? GalacticUi.alpha(color, sel || hover ? 255 : 150) : 0xFF3A3440);
-            int text = !active ? GalacticUi.FAINT : sel ? 0xFFFFFFFF : color;
-            g.drawCenteredString(font, getMessage(), getX() + width / 2, getY() + (height - 8) / 2, text);
+            GalacticUi.button(g, Minecraft.getInstance().font, getX(), getY(), width, height, getMessage(), active,
+                    isSelected.getAsBoolean(), isHoveredOrFocused(), color);
         }
     }
 }

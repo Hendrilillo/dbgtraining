@@ -24,6 +24,6 @@ description='''Training minigames (push-ups, dumbbells, plank, pull-ups, ki self
 [[dependencies.${mod_id}]]
     modId="dbgalactic"
     mandatory=true
-    versionRange="[0.2.0-alpha.1,)"
+    versionRange="[0.3.0-alpha.1,)"
     ordering="AFTER"
     side="BOTH"
