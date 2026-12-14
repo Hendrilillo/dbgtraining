@@ -127,5 +127,7 @@
  "refuse.dbgtraining.bar_space": "You need two free blocks under the bar to hang from it",
  "refuse.dbgtraining.bar_taken": "Someone is already using this part of the bar",
  "item.dbgtraining.dumbbell.carried": "Counts as carried weight while in your inventory",
- "itemGroup.dbgtraining.dbg_addons": "DBG Addons"
+ "itemGroup.dbgtraining.dbg_addons": "DBG Addons",
+ "preview.dbgtraining.hint": "Hover an exercise to preview it",
+ "preview.dbgtraining.meditation": "Meditation"
 }

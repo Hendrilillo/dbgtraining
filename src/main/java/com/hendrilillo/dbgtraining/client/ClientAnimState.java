@@ -24,6 +24,11 @@ public final class ClientAnimState {
 
     private static final Map<UUID, Entry> ENTRIES = new HashMap<>();
 
+    /** Exercise previewed in the training menu for the local player, or -1. Client-only, never sent. */
+    private static int previewExercise = -1;
+    private static UUID previewPlayer;
+    private static Entry previewEntry;
+
     private ClientAnimState() { }
 
     public static void update(UUID player, int exercise, int event, float strain) {
@@ -44,10 +49,39 @@ public final class ClientAnimState {
     }
 
     public static Entry get(UUID player) {
-        return ENTRIES.get(player);
+        Entry real = ENTRIES.get(player);
+        if (real != null || previewExercise < 0 || !player.equals(previewPlayer)) {
+            return real;
+        }
+        return previewEntry;
+    }
+
+    /**
+     * Shows an exercise on the local player while the training menu hovers it (-1 to stop). Reps are
+     * faked on a loop so the preview moves the way the exercise does.
+     */
+    public static void preview(UUID player, int exercise) {
+        if (exercise < 0 || player == null) {
+            previewExercise = -1;
+            previewEntry = null;
+            return;
+        }
+        long now = System.currentTimeMillis();
+        if (exercise != previewExercise || !player.equals(previewPlayer) || previewEntry == null) {
+            previewExercise = exercise;
+            previewPlayer = player;
+            previewEntry = new Entry(exercise, 0.15f, now);
+        }
+        // One rep every 1.4 s; ki self-conditioning releases every 3 s, after a run of chest blows.
+        long period = exercise == com.hendrilillo.dbgtraining.training.Exercise.KI_CONDITIONING.ordinal() ? 3000L : 1400L;
+        long into = (now - previewEntry.startMs) % period;
+        previewEntry.lastEvent = 1;
+        previewEntry.lastEventMs = now - into;
     }
 
     public static void clear() {
         ENTRIES.clear();
+        previewExercise = -1;
+        previewEntry = null;
     }
 }

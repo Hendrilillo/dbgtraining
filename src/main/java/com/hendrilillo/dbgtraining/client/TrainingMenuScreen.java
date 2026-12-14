@@ -1,5 +1,9 @@
 package com.hendrilillo.dbgtraining.client;
 
+import com.hendrilillo.dbgtraining.mental.MentalManager;
+import net.minecraft.resources.ResourceLocation;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.blockyfy.dbgalactic.client.screen.RotatablePreview;
 import com.hendrilillo.dbgtraining.network.Net;
 import com.hendrilillo.dbgtraining.network.Packets;
 import com.hendrilillo.dbgtraining.physique.BodyState;
@@ -23,14 +27,27 @@ import java.util.Locale;
  */
 public class TrainingMenuScreen extends ScaledScreen {
 
-    private static final int W = 380;
+    private static final int W = 504;
     private static final int H = 280;
     private static final int COL_W = 166;
+    /** Width of the middle column with the character preview. */
+    private static final int PREVIEW_W = W - 32 - 2 * COL_W - 20;
+    private static final ResourceLocation GROUND_RING = new ResourceLocation("dbgalactic", "textures/gui/sheet/ground_ring.png");
     private static final int CARD_H = 30;
     private static final int CARD_GAP = 4;
 
     private Packets.StatusS2C status;
     private final List<ExerciseCard> cards = new ArrayList<>();
+    private MentalCard mentalCard;
+    /** One live-posed portrait per view angle: idle, standing exercises, lying/hanging exercises. */
+    private final RotatablePreview idleView = new RotatablePreview().setLivePose(true);
+    private final RotatablePreview frontView = new RotatablePreview().setLivePose(true);
+    private final RotatablePreview sideView = new RotatablePreview().setLivePose(true);
+    {
+        idleView.rotate(-25, 0);
+        frontView.rotate(-35, 0);
+        sideView.rotate(-75, 0);
+    }
     private int x0;
     private int y0;
 
@@ -56,7 +73,8 @@ public class TrainingMenuScreen extends ScaledScreen {
             cards.add(card);
             addRenderableWidget(card);
         }
-        addRenderableWidget(new MentalCard(left, y0 + 222, W - 32, 34));
+        mentalCard = new MentalCard(left, y0 + 222, W - 32, 34);
+        addRenderableWidget(mentalCard);
         updateCards();
     }
 
@@ -134,12 +152,91 @@ public class TrainingMenuScreen extends ScaledScreen {
         statRow(g, tx, py + 51, "physique.dbgtraining.conditioning", status.conditioning(), GalacticUi.CONDITIONING);
 
         // Footer
+        drawPreview(g, partialTick);
+
         GalacticUi.rule(g, x0 + 12, y0 + H - 20, x0 + W - 8);
         g.drawString(font, Component.translatable("menu.dbgtraining.close"), x0 + 16, y0 + H - 13, GalacticUi.MUTED, true);
         Component src = Component.translatable("menu.dbgtraining.source");
         g.drawString(font, src, x0 + W - 16 - font.width(src), y0 + H - 13, GalacticUi.FAINT, true);
 
         renderWidgets(g, mouseX, mouseY, partialTick);
+    }
+
+    /** Exercise (or mental training) the mouse or keyboard is on, -1 for none. */
+    private int hoveredPreview() {
+        for (ExerciseCard card : cards) {
+            if (card.isHoveredOrFocused()) {
+                return card.exercise.ordinal();
+            }
+        }
+        if (mentalCard != null && mentalCard.isHoveredOrFocused()) {
+            return MentalManager.MEDITATION_ANIM;
+        }
+        return -1;
+    }
+
+    /**
+     * The middle column: your character on the character sheet's ground ring. Hovering an exercise
+     * (without clicking) poses it doing that exercise; the pose is client-only and stops when the
+     * mouse leaves or the menu closes.
+     */
+    private void drawPreview(GuiGraphics g, float partialTick) {
+        var player = Minecraft.getInstance().player;
+        if (player == null) {
+            return;
+        }
+        int px = x0 + 16 + COL_W + 10;
+        int top = y0 + 50;
+        int bottom = y0 + 214;
+        int cx = px + PREVIEW_W / 2;
+        int which = hoveredPreview();
+        ClientAnimState.preview(player.getUUID(), which);
+        Exercise ex = Exercise.byId(which);
+
+        g.fill(px, top, px + PREVIEW_W, bottom, 0x30000000);
+        GalacticUi.rule(g, px, top, px + PREVIEW_W);
+
+        Component name;
+        Component sub;
+        if (ex != null) {
+            name = Component.translatable(ex.translationKey());
+            sub = Component.translatable("minigame.dbgtraining." + ex.minigame.name().toLowerCase(Locale.ROOT));
+        } else if (which == MentalManager.MEDITATION_ANIM) {
+            name = Component.translatable("screen.dbgtraining.mental");
+            sub = Component.translatable("preview.dbgtraining.meditation");
+        } else {
+            name = player.getName();
+            sub = Component.translatable("preview.dbgtraining.hint");
+        }
+        GalacticUi.outlined(g, font, Component.literal(font.plainSubstrByWidth(name.getString(), PREVIEW_W - 6)), cx, top + 6,
+                ex != null || which >= 0 ? GalacticUi.GOLD_HI : GalacticUi.GOLD, 1f);
+        String subText = font.plainSubstrByWidth(sub.getString(), (int) ((PREVIEW_W - 6) / 0.75f));
+        g.pose().pushPose();
+        g.pose().translate(cx, top + 18, 0);
+        g.pose().scale(0.75f, 0.75f, 1f);
+        g.drawString(font, subText, -font.width(subText) / 2, 0, GalacticUi.SUB, true);
+        g.pose().popPose();
+
+        // Ground ring under the feet (the sheet's own), then the character on it.
+        int feet = bottom - 16;
+        int rw = PREVIEW_W - 12;
+        int rh = rw * 96 / 320;
+        RenderSystem.enableBlend();
+        g.blit(GROUND_RING, cx - rw / 2, feet - rh / 2, rw, rh, 0f, 0f, 320, 96, 320, 96);
+
+        boolean lying = ex == Exercise.PUSH_UPS || ex == Exercise.PLANK;
+        RotatablePreview view = ex == null ? (which >= 0 ? frontView : idleView) : lying || ex == Exercise.PULL_UPS ? sideView : frontView;
+        int scale = lying ? 38 : ex == Exercise.PULL_UPS ? 34 : 44;
+        int base = ex == Exercise.PULL_UPS ? feet - 22 : feet;
+        view.render(g, cx, base, scale, player);
+        RenderSystem.enableBlend();
+    }
+
+    @Override
+    public void removed() {
+        var player = Minecraft.getInstance().player;
+        ClientAnimState.preview(player == null ? null : player.getUUID(), -1);
+        super.removed();
     }
 
     private void statRow(GuiGraphics g, int x, int y, String key, float value, int color) {
