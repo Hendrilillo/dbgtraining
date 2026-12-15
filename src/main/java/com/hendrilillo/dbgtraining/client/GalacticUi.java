@@ -2,7 +2,6 @@ package com.hendrilillo.dbgtraining.client;
 
 import com.blockyfy.dbgalactic.client.hud.KiHudOverlay;
 import com.blockyfy.dbgalactic.client.hud.QuestLine;
-import com.blockyfy.dbgalactic.client.screen.widget.ScreenDraw;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -13,7 +12,7 @@ import net.minecraft.resources.ResourceLocation;
  * Drawing helpers in the style of Dragon Block Galactic 0.3's character sheet (the V menu): a
  * feathered smoke card instead of a framed panel, gold outlined headings, gold rules that fade to
  * the right, menu rows lit by a gold band, ring medals, and the HUD's own body / ki / stamina gauges.
- * Wherever the base mod exposes the drawing code publicly (QuestLine, KiHudOverlay, ScreenDraw) it
+ * Wherever the base mod exposes the drawing code publicly (QuestLine, KiHudOverlay) it
  * is called directly, so the look follows the base mod.
  */
 final class GalacticUi {
@@ -102,7 +101,7 @@ final class GalacticUi {
     static void band(GuiGraphics g, int x0, int y0, int x1, int y1, boolean strong) {
         g.flush();
         int a = strong ? BAND : BAND_SOFT;
-        ScreenDraw.fillQuad(g, x0, y0, x1, y1, a, BAND_END, a, BAND_END);
+        gradientRight(g, x0, y0, x1, y1, a, BAND_END);
         RenderSystem.enableBlend();
     }
 
@@ -176,12 +175,59 @@ final class GalacticUi {
         }
     }
 
+    // The base mod's ScreenDraw helpers changed between its versions, so these few are drawn here.
+
+    /** A filled box whose colour runs from left to right. */
+    private static void gradientRight(GuiGraphics g, int x0, int y0, int x1, int y1, int left, int right) {
+        int w = x1 - x0;
+        if (w <= 0) {
+            return;
+        }
+        int step = Math.max(1, w / 48);
+        for (int x = x0; x < x1; x += step) {
+            g.fill(x, y0, Math.min(x1, x + step), y1, mix(left, right, (x - x0 + step * 0.5f) / w));
+        }
+    }
+
+    /** A filled ellipse of radii rx, ry about (cx, cy). */
+    static void fillEllipse(GuiGraphics g, int cx, int cy, int rx, int ry, int color) {
+        if (rx <= 0 || ry <= 0) {
+            return;
+        }
+        for (int dy = -ry; dy < ry; dy++) {
+            double k = (dy + 0.5) / ry;
+            int half = (int) Math.round(rx * Math.sqrt(Math.max(0.0, 1.0 - k * k)));
+            if (half > 0) {
+                g.fill(cx - half, cy + dy, cx + half, cy + dy + 1, color);
+            }
+        }
+    }
+
+    /** The outline of an ellipse, about `thick` pixels wide. */
+    static void ellipse(GuiGraphics g, int cx, int cy, int rx, int ry, float thick, int color) {
+        int t = Math.max(1, Math.round(thick));
+        int steps = Math.max(24, (rx + ry) * 4);
+        for (int i = 0; i < steps; i++) {
+            double a = Math.PI * 2 * i / steps;
+            int x = cx + (int) Math.round(Math.cos(a) * rx);
+            int y = cy + (int) Math.round(Math.sin(a) * ry);
+            g.fill(x - t / 2, y - t / 2, x - t / 2 + t, y - t / 2 + t, color);
+        }
+    }
+
     static int alpha(int color, int a) {
-        return ScreenDraw.withAlpha(color, a);
+        return color & 0x00FFFFFF | (a & 0xFF) << 24;
     }
 
     static int mix(int a, int b, float t) {
-        return ScreenDraw.mix(a, b, t);
+        t = Math.max(0f, Math.min(1f, t));
+        int out = 0;
+        for (int shift = 0; shift <= 24; shift += 8) {
+            int ca = a >>> shift & 0xFF;
+            int cb = b >>> shift & 0xFF;
+            out |= Math.round(ca + (cb - ca) * t) << shift;
+        }
+        return out;
     }
 
     // ------------------------------------------------------------------ text

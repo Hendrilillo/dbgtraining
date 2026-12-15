@@ -480,18 +480,18 @@ public class TrainingMinigameScreen extends ScaledScreen {
         int outer = Math.round(radius * scale);
         int inner = Math.max(3, Math.round(radius * 0.4f * scale));
         int area = Math.round(1.6f * scale) + 10;
-        com.blockyfy.dbgalactic.client.screen.widget.ScreenDraw.fillEllipse(g, cx, cy, outer, outer,
+        GalacticUi.fillEllipse(g, cx, cy, outer, outer,
                 joltFlash > 0f ? 0x40E8735F : 0x283E8E5A);
-        com.blockyfy.dbgalactic.client.screen.widget.ScreenDraw.ellipse(g, cx, cy, outer, outer, 1.5f,
+        GalacticUi.ellipse(g, cx, cy, outer, outer, 1.5f,
                 joltFlash > 0f ? GalacticUi.BAD : 0xFF5FB070);
-        com.blockyfy.dbgalactic.client.screen.widget.ScreenDraw.fillEllipse(g, cx, cy, inner, inner, 0x50E8B840);
-        com.blockyfy.dbgalactic.client.screen.widget.ScreenDraw.ellipse(g, cx, cy, inner, inner, 1.2f, GalacticUi.GOLD_HI);
+        GalacticUi.fillEllipse(g, cx, cy, inner, inner, 0x50E8B840);
+        GalacticUi.ellipse(g, cx, cy, inner, inner, 1.2f, GalacticUi.GOLD_HI);
         g.fill(cx - area + 6, cy, cx + area - 6, cy + 1, 0x30FFFFFF);
         g.fill(cx, cy - area + 6, cx + 1, cy + area - 6, 0x30FFFFFF);
         int dx = cx + Math.round(dotX * scale);
         int dy = cy + Math.round(dotY * scale);
-        com.blockyfy.dbgalactic.client.screen.widget.ScreenDraw.fillEllipse(g, dx, dy, 5, 5, GalacticUi.INK);
-        com.blockyfy.dbgalactic.client.screen.widget.ScreenDraw.fillEllipse(g, dx, dy, 4, 4, 0xFFFFF4D6);
+        GalacticUi.fillEllipse(g, dx, dy, 5, 5, GalacticUi.INK);
+        GalacticUi.fillEllipse(g, dx, dy, 4, 4, 0xFFFFF4D6);
         g.fill(dx - 2, dy - 2, dx, dy, 0xFFFFFFFF);
     }
 
